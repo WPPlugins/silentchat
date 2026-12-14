@@ -1,0 +1,175 @@
+/* Inter wird mit dem Plugin ausgeliefert — siehe main.tsx. Nie von einem CDN
+   oder Google Fonts laden: Eine fremde Schriftanfrage schickte die IP-Adresse
+   des Admins an Dritte (wordpress.org-Richtlinie, Kernargument Datenschutz). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Farben und Radius wie SilentShield (ui/react-app/src/index.css), Präfix
+ * --sc- statt --ss-, damit sich beide Plugins auf derselben Website nicht in
+ * die Quere kommen. Die Variablen hängen an #silentchat-root, nicht an :root —
+ * der WP-Admin außerhalb der Seite bleibt unberührt.
+ */
+@layer base {
+  #silentchat-root {
+    --sc-background: 210 20% 98%;
+    --sc-foreground: 220 26% 14%;
+
+    --sc-card: 0 0% 100%;
+    --sc-card-foreground: 220 26% 14%;
+
+    --sc-popover: 0 0% 100%;
+    --sc-popover-foreground: 220 26% 14%;
+
+    --sc-primary: 207 90% 54%;
+    --sc-primary-foreground: 0 0% 100%;
+
+    --sc-secondary: 220 14% 96%;
+    --sc-secondary-foreground: 220 26% 14%;
+
+    --sc-muted: 220 14% 96%;
+    --sc-muted-foreground: 218 11% 45%;
+
+    --sc-accent: 220 14% 96%;
+    --sc-accent-foreground: 220 26% 14%;
+
+    --sc-destructive: 0 84% 60%;
+    --sc-destructive-foreground: 0 0% 100%;
+
+    --sc-border: 220 13% 91%;
+    --sc-input: 220 13% 91%;
+    --sc-ring: 207 90% 54%;
+
+    --sc-radius: 0.5rem;
+
+    --sc-success: 142 71% 45%;
+    --sc-success-foreground: 0 0% 100%;
+
+    --sc-warning: 38 92% 50%;
+    --sc-warning-foreground: 0 0% 100%;
+
+    --sc-info: 207 90% 54%;
+    --sc-info-foreground: 0 0% 100%;
+
+    --sc-sidebar-background: 220 20% 97%;
+    --sc-sidebar-foreground: 220 26% 14%;
+    --sc-sidebar-primary: 207 90% 54%;
+    --sc-sidebar-primary-foreground: 0 0% 100%;
+    --sc-sidebar-accent: 220 14% 93%;
+    --sc-sidebar-accent-foreground: 220 26% 14%;
+    --sc-sidebar-border: 220 13% 91%;
+    --sc-sidebar-ring: 207 90% 54%;
+
+    font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: hsl(var(--sc-foreground));
+    background: hsl(var(--sc-background));
+  }
+}
+
+/*
+ * Preflight, beschränkt auf #silentchat-root (das globale ist in
+ * tailwind.config.ts abgeschaltet). Nur die Regeln, die die Komponenten
+ * brauchen. :where() hält die Spezifität bei (1,0,0) + Element, damit jede
+ * Utility (#silentchat-root .klasse = 1,1,0) gewinnt — und WP-Regeln wie
+ * `ol { margin-left: 2em }` oder `input[type=text] { … }` (0,1,1) verlieren.
+ */
+@layer base {
+  #silentchat-root,
+  #silentchat-root *,
+  #silentchat-root ::before,
+  #silentchat-root ::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: hsl(var(--sc-border));
+  }
+  #silentchat-root :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+  #silentchat-root :where(p, blockquote, dl, dd, figure, pre, hr) {
+    margin: 0;
+  }
+  #silentchat-root :where(ol, ul, menu) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #silentchat-root :where(li) {
+    margin: 0;
+  }
+  #silentchat-root :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  /* WP setzt a:focus einen eigenen Schatten; der sichtbare Fokus kommt hier
+     von den focus-visible:ring-Utilities der Komponenten. */
+  #silentchat-root :where(a):focus {
+    box-shadow: none;
+  }
+  #silentchat-root :where(button, input, optgroup, select, textarea) {
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+  #silentchat-root :where(button, [type="button"], [type="reset"], [type="submit"]) {
+    -webkit-appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+  #silentchat-root :where(button, [role="button"]) {
+    cursor: pointer;
+  }
+  #silentchat-root :where(input, textarea) {
+    min-height: 0;
+    box-shadow: none;
+  }
+  #silentchat-root :where(input, textarea)::placeholder {
+    opacity: 1;
+    color: hsl(var(--sc-muted-foreground));
+  }
+  #silentchat-root :where(img, svg, video, canvas, iframe) {
+    display: block;
+    vertical-align: middle;
+  }
+  #silentchat-root :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+  #silentchat-root :where(code, kbd, samp, pre) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1em;
+  }
+  #silentchat-root :where(table) {
+    border-collapse: collapse;
+    border-color: inherit;
+    text-indent: 0;
+  }
+}
+
+/*
+ * Rahmen der Admin-Seite. Diese Datei lädt nur auf der eigenen Seite
+ * (settings_page_silentchat), die Regeln treffen also nichts anderes. Wie bei
+ * SilentShield reicht die Oberfläche bis an das WP-Menü heran.
+ */
+body.settings_page_silentchat #wpcontent {
+  padding-left: 0;
+}
+body.settings_page_silentchat .silentchat-wrap {
+  margin: 0;
+  max-width: none;
+}

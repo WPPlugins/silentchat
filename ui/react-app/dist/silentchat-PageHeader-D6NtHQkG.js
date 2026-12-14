@@ -1,0 +1,1 @@
+import{m as s,j as e}from"./silentchat-vendor-lib-CWJ7Dm9o.js";function n({title:r,lead:t}){return s("div",{children:[e("h1",{className:"text-2xl font-bold tracking-tight",children:r}),t&&e("p",{className:"mt-1 text-sm text-muted-foreground",children:t})]})}export{n as P};

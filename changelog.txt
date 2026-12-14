@@ -1,0 +1,49 @@
+SilentChat — full changelog
+
+readme.txt carries only the most recent releases: the plugin directory truncates
+the Changelog section at 5000 characters, and a silently cut-off list is worse
+than a short one. Everything ever released is here.
+
+== Changelog ==
+
+= 1.3.0 =
+A redesigned settings screen. Your settings are kept, and everything still saves as you change it.
+
+* New look: a sidebar, cards and clear sections, built with the same toolkit as our other plugins (React, Vite, Tailwind CSS). Fonts ship with the plugin, nothing is loaded from other servers.
+* The screen now talks only to its own REST routes (silentchat/v1: settings, status, page search), each of them for administrators only. The options are no longer exposed through the core endpoint /wp/v2/settings.
+* A mistyped widget key is shown right at the field, and the key you typed stays there to correct.
+* Page titles with special characters (such as dashes or ampersands) show as text, not as HTML codes.
+
+= 1.2.0 =
+A new settings screen with more to set, and every setting saves as you change it.
+
+* New layout: navigation on the left (Overview, Embedding, Visibility, Privacy, Help), an overview with a short setup guide and the current setup at a glance.
+* New: choose when the chat loads — right away, after the visitor's first scroll, click or key press (keeps your page speed untouched), or only on click.
+* New: show the chat everywhere except on listed pages, or only on listed pages. Pick pages by name instead of typing IDs; paths with * still work.
+* New: hide the chat for logged-in editors, or for every logged-in account.
+* New: build the chat link — text, CSS class, a preview and copy buttons for the shortcode.
+* Settings from 1.0 and 1.1 carry over unchanged.
+
+= 1.1.0 =
+The settings screen is rebuilt as a React interface. Your saved settings are kept.
+
+* Settings → SilentChat now saves without reloading the page and tells you straight away when a widget key is not valid.
+* Built the WordPress way: React comes from WordPress itself, and the settings are saved through the WordPress REST API (/wp/v2/settings) for users who may manage options.
+* The readable source of the screen ships in the plugin's src/ folder.
+
+= 1.0.1 =
+Name and wording only, no change in behaviour.
+
+* The plugin is now called "SilentChat – Live Chat & AI Chatbot". The name no longer says "GDPR-compliant": whether a site is compliant depends on how it is set up, and the plugin only describes how the chat is embedded (no cookies, consent before the chat, loading on click).
+* Banner tagline updated to match.
+
+= 1.0.0 =
+First release: adds the SilentChat live chat widget to your site without copying any code.
+
+* Settings page under Settings → SilentChat: paste your widget key and save. Nothing is loaded while no valid key is set.
+* Load only on click: until a visitor clicks a chat link, the browser only loads the script file and the widget does not contact our server.
+* Shortcode `[silentchat_link text="Start chat"]` and menu links to `#silentchat-open` open the chat.
+* Hide the chat on single pages by ID or on paths such as `/checkout/*`.
+* German translation (formal address) for de_DE and de_DE_formal.
+* Copies downloaded from silentchat.de or forge12.com are updated through api.forge12.com. Only the request itself is sent — no widget key, no site address. "Check for updates" and "View details" on the Plugins screen. Copies from wordpress.org are updated by WordPress.org.
+* Deleting the plugin removes all of its settings.
